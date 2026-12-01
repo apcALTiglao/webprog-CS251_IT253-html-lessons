@@ -1,120 +1,401 @@
-* {
+/* ==========================================================
+   rwd.css  -  Personal Profile
+   All emojis live in CSS (::before / ::after) as UI elements.
+   The HTML text stays emoji-free.
+   The `content: "x" / ""` line gives the emoji an empty alt text so
+   screen readers skip it; the line above it is the fallback for
+   older browsers.
+   ========================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500&display=swap");
+
+:root {
+  --ink: #1f1b3a;
+  --ink-soft: #55507a;
+  --paper: #f6f5ff;
+  --card: #ffffff;
+
+  --violet: #dcd3ff;
+  --mint: #c5f3e3;
+  --sun: #ffe9a8;
+  --pink: #ffd3e6;
+  --sky: #cfe6ff;
+  --peach: #ffdcc7;
+
+  --accent: #6c4cf1;
+  --radius: 14px;
+  --shadow-offset: 6px;
+
+  --font-display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 body {
-  max-width: 1100px;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+main {
+  max-width: 920px;
   margin: 0 auto;
-  padding: 1rem;
-  color: #222;
-  background: #f5f7fa;
-  font-family: "Lucida Sans", Arial, sans-serif;
-  font-size: 17px;
-  line-height: 1.6;
+  padding: 2rem 1.25rem 4rem;
 }
 
 h1,
-h2,
-p {
-  margin-top: 0;
+h2 {
+  font-family: var(--font-display);
+  line-height: 1.15;
+  margin: 0 0 0.75rem;
 }
 
+p {
+  margin: 0 0 0.9rem;
+  max-width: 68ch;
+}
+
+/* ----------------------------------------------------------
+   1. Responsive grid demo ("The City")
+   ---------------------------------------------------------- */
 .grid-container {
   display: grid;
+  grid-template-columns: 2fr 1fr;
   grid-template-areas:
-    "main"
-    "facts"
-    "footer";
-  gap: 1rem;
-  margin-bottom: 2rem;
+    "content facts"
+    "footer  footer";
+  gap: 1.5rem;
+  margin-bottom: 3.5rem;
 }
 
-.content {
-  grid-area: main;
-  min-width: 0;
-  padding: 1rem;
-  background: #fff;
+.grid-container > .content,
+.grid-container > .facts,
+.grid-container > .footer {
+  position: relative;
+  overflow: hidden;
+  padding: 1.5rem;
+  background: var(--card);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--ink);
 }
+
+.content { grid-area: content; background: var(--sky) !important; }
+.facts   { grid-area: facts;   background: var(--sun) !important; }
+.footer  { grid-area: footer;  background: var(--mint) !important; }
 
 .content h1 {
-  margin-bottom: 0.5rem;
-  font-size: clamp(1.6rem, 4vw, 2rem);
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 800;
 }
 
-.content p:last-child {
-  margin-bottom: 0;
+/* header icon chip (shared look) */
+.content h1::before,
+.facts h2::before,
+.profile-section h2::before {
+  display: inline-grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  margin-right: 0.6rem;
+  font-size: 1.1rem;
+  line-height: 1;
+  vertical-align: middle;
+  background: var(--card);
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  box-shadow: 2px 2px 0 var(--ink);
 }
 
-.facts {
-  grid-area: facts;
-  min-width: 0;
-  padding: 1rem;
-  border: 1px solid #0099cc;
-  background: #f5f1df;
+.content h1::before { content: "🏛️"; content: "🏛️" / ""; }
+.facts h2::before   { content: "📌"; content: "📌" / ""; }
+
+/* watermarks on the grid cards */
+.content::after,
+.facts::after,
+.footer::after {
+  position: absolute;
+  right: 0.75rem;
+  bottom: -0.6rem;
+  font-size: 6.5rem;
+  line-height: 1;
+  opacity: 0.12;
+  pointer-events: none;
+  transform: rotate(-8deg);
 }
 
-.facts h2 {
-  font-size: 1.25rem;
+.content::after { content: "🌊"; content: "🌊" / ""; }
+.facts::after   { content: "🏝️"; content: "🏝️" / ""; }
+.footer::after  { content: "📱"; content: "📱" / ""; }
+
+/* custom emoji bullets */
+.facts ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
-.facts li + li {
-  margin-top: 0.4rem;
+.facts li {
+  position: relative;
+  padding-left: 2rem;
+  margin-bottom: 0.7rem;
 }
 
-.footer {
-  grid-area: footer;
-  padding: 0.75rem 1rem;
-  color: #fff;
-  background: #007fa8;
-  text-align: center;
+.facts li::before {
+  position: absolute;
+  left: 0;
+  top: 0;
 }
+
+.facts li:nth-child(1)::before { content: "🏙️"; content: "🏙️" / ""; }
+.facts li:nth-child(2)::before { content: "🌍"; content: "🌍" / ""; }
+.facts li:nth-child(n + 3)::before { content: "⭐"; content: "⭐" / ""; }
 
 .footer p {
   margin: 0;
+  padding-left: 2.2rem;
+  position: relative;
+  font-weight: 500;
 }
 
-.profile-title {
-  margin-bottom: 1rem;
-  color: #45206f;
-  text-align: center;
+.footer p::before {
+  content: "↔️";
+  content: "↔️" / "";
+  position: absolute;
+  left: 0;
 }
 
+/* ----------------------------------------------------------
+   2. Profile section
+   ---------------------------------------------------------- */
 .profile-section {
-  margin-bottom: 1rem;
-  padding: 1rem;
-  border: 1px solid #d5dce5;
-  border-radius: 0.5rem;
-  background: #fff;
+  position: relative;
+  padding-top: 1rem;
 }
+
+/* title + floating badges */
+.profile-title {
+  position: relative;
+  display: inline-block;
+  margin: 1.5rem 3rem 2.25rem 0;
+  font-size: clamp(2rem, 6vw, 3.4rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.profile-title::before,
+.profile-title::after {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  font-size: 1.4rem;
+  background: var(--card);
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  box-shadow: 3px 3px 0 var(--ink);
+  animation: bob 3.2s ease-in-out infinite;
+}
+
+.profile-title::before {
+  content: "💻";
+  content: "💻" / "";
+  top: -1.4rem;
+  right: -2.6rem;
+}
+
+.profile-title::after {
+  content: "🚀";
+  content: "🚀" / "";
+  bottom: -1.5rem;
+  right: -0.4rem;
+  background: var(--sun);
+  animation-delay: -1.6s;
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(-6deg); }
+  50%      { transform: translateY(-6px) rotate(6deg); }
+}
+
+/* each section = a card with its own tint, icon and watermark */
+.profile-section > section {
+  --tint: var(--violet);
+  --icon: "✨";
+  --mark: "✨";
+
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 1.75rem;
+  padding: 1.5rem 1.5rem 1.5rem 1.75rem;
+  background: var(--card);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--tint);
+}
+
+.profile-section > section:nth-of-type(1) { --tint: var(--violet); --icon: "👋"; --mark: "🧑‍💻"; }
+.profile-section > section:nth-of-type(2) { --tint: var(--sky);    --icon: "🎓"; --mark: "🏆"; }
+.profile-section > section:nth-of-type(3) { --tint: var(--mint);   --icon: "📚"; --mark: "📖"; }
+.profile-section > section:nth-of-type(4) { --tint: var(--sun);    --icon: "🛠️"; --mark: "⚙️"; }
+.profile-section > section:nth-of-type(5) { --tint: var(--pink);   --icon: "🎨"; --mark: "🎮"; }
+.profile-section > section:nth-of-type(6) { --tint: var(--peach);  --icon: "🎯"; --mark: "🌟"; }
+.profile-section > section:nth-of-type(7) { --tint: var(--violet); --icon: "📸"; --mark: "🖼️"; }
 
 .profile-section h2 {
-  margin-bottom: 0.5rem;
-  font-size: 1.25rem;
+  font-size: 1.45rem;
+  font-weight: 800;
 }
 
-.profile-section p {
-  margin-bottom: 0;
+.profile-section h2::before {
+  content: var(--icon);
+  content: var(--icon) / "";
+  background: var(--tint);
 }
 
+/* subtle watermark in the card corner */
+.profile-section > section::after {
+  content: var(--mark);
+  content: var(--mark) / "";
+  position: absolute;
+  right: 0.9rem;
+  bottom: -0.9rem;
+  font-size: 6rem;
+  line-height: 1;
+  opacity: 0.1;
+  transform: rotate(-10deg);
+  pointer-events: none;
+}
+
+/* keep real content above the watermark */
+.profile-section > section > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ----------------------------------------------------------
+   3. Button with hover icon
+   ---------------------------------------------------------- */
+button[type="button"] {
+  display: inline-flex;
+  align-items: center;
+  margin: 0.5rem 0 1rem;
+  padding: 0.7rem 1.4rem;
+  font: 600 1rem var(--font-body);
+  color: #fff;
+  background: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 4px 4px 0 var(--accent);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+/* the emoji is hidden until hover / keyboard focus */
+button[type="button"]::after {
+  content: "🚀";
+  content: "🚀" / "";
+  display: inline-block;
+  max-width: 0;
+  margin-left: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-width 0.2s ease, margin-left 0.2s ease, opacity 0.2s ease;
+}
+
+button[type="button"]:hover,
+button[type="button"]:focus-visible {
+  background: var(--accent);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+button[type="button"]:hover::after,
+button[type="button"]:focus-visible::after {
+  max-width: 1.6em;
+  margin-left: 0.5rem;
+  opacity: 1;
+}
+
+button[type="button"]:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+button[type="button"]:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.profile-section > p {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  margin-bottom: 0.25rem;
+}
+
+/* ----------------------------------------------------------
+   4. Gallery
+   ---------------------------------------------------------- */
 .profile-gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 1rem;
 }
 
 .profile-gallery img {
   display: block;
   width: 100%;
-  height: auto;
-  border-radius: 0.35rem;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: var(--paper);
+  transition: transform 0.2s ease;
 }
 
-@media (min-width: 600px) {
+.profile-gallery img:hover {
+  transform: rotate(-2deg) scale(1.03);
+}
+
+/* ----------------------------------------------------------
+   5. Responsive
+   ---------------------------------------------------------- */
+@media (max-width: 700px) {
   .grid-container {
+    grid-template-columns: 1fr;
     grid-template-areas:
-      "main facts"
-      "footer footer";
-    grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr);
-    align-items: start;
+      "content"
+      "facts"
+      "footer";
+  }
+
+  .profile-title {
+    margin-right: 2.5rem;
+  }
+
+  .profile-section > section {
+    padding: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-title::before,
+  .profile-title::after {
+    animation: none;
+  }
+
+  button[type="button"],
+  button[type="button"]::after,
+  .profile-gallery img {
+    transition: none;
   }
 }
