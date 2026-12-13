@@ -3,11 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="stylesheet" href="rwd.css?version=0.2" />
+  <link rel="stylesheet" href="css/rwd.css?version=0.3" />
   <title>Personal Profile</title>
 </head>
 <body>
-  <main>
+  <main id="app">
+    <p class="vue-message">{{ message }}</p>
+
     <div class="grid-container">
       <div class="content">
         <h1>The City</h1>
@@ -74,5 +76,7 @@
       </section>
     </section>
   </main>
+  <script src="https://unpkg.com/vue@3.5.13/dist/vue.global.prod.js"></script>
+  <script src="js/vue.js"></script>
 </body>
 </html>
