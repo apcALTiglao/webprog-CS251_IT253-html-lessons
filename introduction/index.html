@@ -3,13 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="stylesheet" href="css/rwd.css?version=0.3" />
+  <link rel="stylesheet" href="rwd.css?version=0.2" />
+  <link rel="stylesheet" href="css/food.css" />
   <title>Personal Profile</title>
 </head>
 <body>
-  <main id="app">
-    <p class="vue-message">{{ message }}</p>
-
+  <main>
     <div class="grid-container">
       <div class="content">
         <h1>The City</h1>
@@ -30,6 +29,27 @@
         <p>Resize the browser window to see the responsive effect.</p>
       </div>
     </div>
+
+    <section class="profile-section">
+      <h1 class="profile-title">Vue Example</h1>
+      <p>The message is taken from 'data' inside the Vue instance by writing {{ message }} inside the div with id="app".</p>
+      <div id="app">
+        {{ message }}
+      </div>
+    </section>
+
+    <section class="profile-section">
+      <h1 class="profile-title">Example 'v-for' to create images and text</h1>
+      <p>The 'v-for' directive is used to create images and text based on the 'manyFoods' array in the Vue instance.</p>
+      <div id="app2">
+        <div>
+          <figure v-for="x in manyFoods">
+            <img v-bind:src="x.url" v-bind:alt="x.name">
+            <figcaption>{{ x.name }}</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
 
     <section class="profile-section">
       <h1 class="profile-title">Personal Profile Web Page</h1>
@@ -76,7 +96,9 @@
       </section>
     </section>
   </main>
-  <script src="https://unpkg.com/vue@3.5.13/dist/vue.global.prod.js"></script>
+
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
   <script src="js/vue.js"></script>
+  <script src="js/food.js"></script>
 </body>
 </html>
