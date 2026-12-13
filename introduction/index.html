@@ -2,12 +2,27 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <link rel="stylesheet" href="flexbox.css?version=0.2">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="stylesheet" href="style.css">
   <title>Personal Profile</title>
+  <link rel="stylesheet" href="flexbox.css?version=0.2" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- 1. Load Vue 3 -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <!-- 2. Load your JS after Vue, with defer so #app exists first -->
+  <script src="app.js" defer></script>
 </head>
 <body>
+  <div id="app">
+    <h1>Vue Example</h1>
+    <p>The message is taken from <code>data</code> inside the Vue instance:</p>
+    <p>{{ message }}</p>
+
+    <h2>Example 'v-for' list</h2>
+    <ul>
+      <li v-for="food in manyFoods" :key="food">{{ food }}</li>
+    </ul>
+  </div>
+
   <div class="container">
     <div>1</div>
     <div>2</div>
@@ -18,22 +33,6 @@
     <div>7</div>
     <div>8</div>
     <div>9</div>
-  </div>
-
-  <div id="app">
-    <section>
-      <h1>Vue Example</h1>
-      <p>The message below comes from the Vue app's data.</p>
-      <p>{{ message }}</p>
-    </section>
-
-    <section>
-      <h2>Example: v-for list</h2>
-      <p>The v-for directive renders items from the manyFoods array.</p>
-      <ul>
-        <li v-for="food in manyFoods" :key="food">{{ food }}</li>
-      </ul>
-    </section>
   </div>
 
   <h1>Personal Profile Web Page</h1>
@@ -76,17 +75,5 @@
     <img src="Media (5).jpg" alt="Gallery image 4" width="500" />
     <img src="Media (6).jpg" alt="Gallery image 5" width="500" />
   </section>
-
-  <script src="https://unpkg.com/vue@3.5.13/dist/vue.global.prod.js"></script>
-  <script>
-    Vue.createApp({
-      data() {
-        return {
-          message: 'Hello from Vue!',
-          manyFoods: ['Apples', 'Pizza', 'Rice']
-        };
-      }
-    }).mount('#app');
-  </script>
 </body>
 </html>
